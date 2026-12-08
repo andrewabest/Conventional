@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFrameworks>netstandard2.0;net462;net8.0</TargetFrameworks>
     <PackageId>Best.Conventional</PackageId>
     <Title>Best.Conventional</Title>
     <Authors>Andrew Best</Authors>
@@ -42,6 +42,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.CSharp" Version="4.5.0" />
     <PackageReference Include="Mono.Cecil" Version="0.10.0" />
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+  </ItemGroup>
+  <!-- Microsoft.Data.SqlClient 6+ only ships a working implementation for net462 and net8.0+; its netstandard2.0 assembly is a stub. -->
+  <ItemGroup Condition="'$(TargetFramework)' != 'netstandard2.0'">
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.8" />
   </ItemGroup>
 </Project>

@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if NET8_0_OR_GREATER
+using System;
 using System.Data;
 using System.Diagnostics;
 using System.IO;
@@ -366,3 +367,4 @@ namespace Conventional.Tests.Conventional.Conventions.Database
         }
     }
 }
+#endif

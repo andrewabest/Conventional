@@ -4,7 +4,9 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Resources;
+#if !NETSTANDARD2_0
 using Microsoft.Data.SqlClient;
+#endif
 
 namespace Conventional.Conventions.Database
 {
@@ -16,6 +18,12 @@ namespace Conventional.Conventions.Database
 
         public ConventionResult IsSatisfiedBy(DatabaseSpecimen databaseSpecimen)
         {
+#if NETSTANDARD2_0
+            // Note: Microsoft.Data.SqlClient has no working netstandard2.0 implementation, so fail with a clear message rather than the NullReferenceException its stub assembly throws.
+            throw new PlatformNotSupportedException(
+                "Database conventions require .NET Framework 4.6.2+ or .NET 8+. " +
+                "Microsoft.Data.SqlClient has no supported implementation for this framework.");
+#else
             var script = GetScript();
 
             if (string.IsNullOrWhiteSpace(script))
@@ -47,6 +55,7 @@ namespace Conventional.Conventions.Database
             }
 
             return ConventionResult.Satisfied(DatabaseConventionResultIdentifier);
+#endif
         }
 
         protected virtual string GetScript()
